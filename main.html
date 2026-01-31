@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Perlita ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        /* --- RESET Y VARIABLES --- */
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        :root {
+            --primary: #ff4d6d;
+            --primary-hover: #e01e45;
+            --secondary: #ffb3c1;
+            --text: #590d22;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #ffd1ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- TARJETA PRINCIPAL --- */
+        .screen {
+            display: none;
+            width: 90%;
+            max-width: 450px;
+            background: var(--card-bg);
+            /* Padding generoso para que nada se corte */
+            padding: 40px 35px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(164, 66, 88, 0.2);
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            /* Asegura que los elementos posicionados absolutamente no se salgan */
+            overflow: visible; 
+        }
+
+        .active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* --- TIPOGRAFÍA --- */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary);
+            font-size: 3rem;
+            margin: 0 0 15px 0;
+            line-height: 1;
+        }
+
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #804d55;
+            margin-bottom: 20px;
+        }
+
+        /* --- INPUTS --- */
+        input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid var(--secondary);
+            background-color: #fff9fa;
+            margin-bottom: 15px;
+            outline: none;
+            font-size: 1rem;
+            text-align: center;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            color: var(--text);
+            font-family: 'Nunito', sans-serif;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 77, 109, 0.1);
+            background-color: #fff;
+        }
+
+        /* --- BOTONES --- */
+        button {
+            background: linear-gradient(to right, var(--primary), #ff758c);
+            color: white;
+            border: none;
+            padding: 14px 0;
+            width: 100%;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+        }
+
+        /* --- TIMELINE CORREGIDO (Centrado perfecto) --- */
+        .timeline-container {
+            width: 100%;
+            text-align: left;
+            position: relative;
+            padding-left: 35px; /* Espacio para el contenido a la derecha de la línea */
+            border-left: 3px dashed var(--secondary);
+            margin: 20px 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        /* EL CORAZÓN DE LA LÍNEA DE TIEMPO */
+        .timeline-item::before {
+            content: '❤️';
+            position: absolute;
+            /* CÁLCULO PRECISO:
+               -35px (padding del contenedor) 
+               -1.5px (mitad del ancho del borde de 3px) = -36.5px
+               Esto coloca el borde izquierdo del emoji exactamente en el centro de la línea. */
+            left: -36.5px;
+            top: 0;
+            /* Esto mueve el emoji un 50% de su propio ancho a la izquierda, centrándolo perfectamente */
+            transform: translateX(-50%);
+            
+            background: var(--card-bg);
+            padding: 5px 2px; /* Un poco de padding horizontal para cubrir la línea */
+            font-size: 1.3rem;
+            line-height: 1;
+        }
+
+        /* ESTILO PARA EL MENSAJE FINAL DEL TIMELINE */
+        .timeline-footer {
+            margin-top: 10px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        /* Estrellita para el futuro */
+        .timeline-footer::before {
+            content: '✨'; 
+            position: absolute;
+            left: -36.5px; /* Mismo cálculo que arriba */
+            top: 0;
+            transform: translateX(-50%); /* Mismo centrado */
+            background: var(--card-bg);
+            padding: 5px 2px;
+            font-size: 1.3rem;
+            line-height: 1;
+        }
+
+        .timeline-footer .word-label {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .photo-placeholder {
+            width: 200px;
+            height: 400px;
+            background-color: #ffe5ec;
+            border-radius: 15px;
+            object-fit: cover;
+            margin-bottom: 8px;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .date-label {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .word-label {
+            font-size: 1.3rem;
+            font-style: italic;
+            font-family: 'Dancing Script', cursive;
+            color: var(--text);
+        }
+
+        /* --- EXTRAS --- */
+        #error-msg {
+            color: #d90429;
+            font-size: 0.9rem;
+            min-height: 20px;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        .big-heart {
+            font-size: 5rem;
+            animation: heartbeat 1.5s infinite;
+            margin: 10px 0;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- MEDIA QUERY IPHONE (Ajustado para evitar cortes) --- */
+        @media (max-width: 480px) {
+            .screen {
+                width: 92%;
+                /* Damos suficiente padding a los lados para que el corazón no se corte */
+                padding: 35px 30px; 
+            }
+            h1 { font-size: 2.5rem; }
+            input { font-size: 16px; padding: 12px; }
+            .timeline-footer .word-label { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen" class="screen active">
+        <h1>Bienvenida</h1>
+        <p>Acceso exclusivo para mi persona favorita</p>
+        
+        <div style="width: 100%;">
+            <input type="text" id="username" placeholder="Usuario (Tu apodo bonito)">
+            <input type="password" id="password" placeholder="Contraseña (Fecha ddmmaaaa)">
+        </div>
+        
+        <p id="error-msg"></p>
+        <button onclick="checkLogin()">Entrar ❤️</button>
+    </div>
+
+    <div id="timeline-screen" class="screen">
+        <h2>Nuestra Historia</h2>
+        <div style="max-height: 60vh; overflow-y: auto; width: 100%; padding-left: 25px;padding-right: 10px; -webkit-overflow-scrolling: touch;">
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <span class="date-label">Mes 1 (Agosto - Septiembre)</span>
+                    <img src="./img/1.png" class="photo-placeholder" alt="Mes 1">
+                    <div class="word-label">"El Comienzo"</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="date-label">Mes 2 (Septiembre - Octubre)</span>
+                    <img src="./img/2.png" class="photo-placeholder" alt="Mes 2">
+                    <div class="word-label">"Paciencia"</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="date-label">Mes 3 (Octubre - Noviembre)</span>
+                    <img src="./img/3.png" class="photo-placeholder" alt="Mes 3">
+                    <div class="word-label">"Escapada"</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="date-label">Mes 4 (Noviembre - Diciembre)</span>
+                    <img src="./img/4.png" class="photo-placeholder" alt="Mes 4">
+                    <div class="word-label">"Complicidad"</div>
+                </div>
+                <div class="timeline-item">
+                    <span class="date-label">Mes 5 (Diciembre - Actualidad)</span>
+                    <img src="./img/5.png" class="photo-placeholder" alt="Mes 5">
+                    <div class="word-label">"Amor"</div>
+                </div>
+                
+                <div class="timeline-footer">
+                    <div class="word-label">...y muchísimos meses más juntos ❤️</div>
+                </div>
+            </div>
+        </div>
+        <button onclick="nextScreen('message-screen')">Continuar ✨</button>
+    </div>
+
+    <div id="message-screen" class="screen">
+        <h2>Antes de la pregunta...</h2>
+        <p>
+            Estos 5 meses han sido los más bonitos. Hemos pasado por risas, aprendizajes y momentos únicos. 
+            <br><br>
+            Quería hacer algo especial para la persona que más me gusta.
+            Por eso...
+        </p>
+        <button onclick="nextScreen('final-screen')">Ver la pregunta 🌹</button>
+    </div>
+
+    <div id="final-screen" class="screen">
+        <div class="big-heart">❤️</div>
+        <h1>Perlita...</h1>
+        <h2 style="font-size: 2rem; margin-top: 0;">¿Quieres ser mi San Valentín?</h2>
+        
+        <div style="margin-top: 20px; width: 100%;">
+            <button id="yes-btn" onclick="celebrate()">¡SÍ, CLARO QUE SÍ!</button>
+            <button onclick="alert('¡Ese botón está de adorno! Intenta con el otro 😉')" style="background: #e5e5e5; color: #888; font-size: 0.9rem; box-shadow: none; margin-top: 15px;">No :(</button>
+        </div>
+    </div>
+
+    <div id="success-screen" class="screen">
+        <div style="border: 2px dashed var(--primary); border-radius: 20px; padding: 20px; background: #fff0f3;">
+            <h1 style="font-size: 2.2rem;">¡Nos vemos el 14!</h1>
+            <p style="font-size: 1.2rem; color: var(--primary);">Ya es oficial ❤️</p>
+            
+            <img src="./img/final.jpg" style="width: 150px; height: 150px; border-radius: 50%; border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin: 20px auto; object-fit: cover; display: block;">
+            
+            <p style="font-weight: bold;">Te amo, Perlita.</p>
+            <p style="font-size: 0.8rem; color: #888;">(Captura esta pantalla y mándamela)</p>
+        </div>
+    </div>
+
+    <script>
+        // --- LOGICA ---
+        function checkLogin() {
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value.trim();
+            const errorMsg = document.getElementById('error-msg');
+
+            if (user.toLowerCase() === 'perlita' && pass === '08082025') {
+                errorMsg.textContent = "";
+                nextScreen('timeline-screen');
+            } else {
+                errorMsg.textContent = "Usuario o contraseña incorrectos. Pista: Nuestra primera cita.";
+                const loginBox = document.getElementById('login-screen');
+                loginBox.style.animation = "shake 0.3s";
+                setTimeout(() => loginBox.style.animation = "", 300);
+            }
+        }
+
+        function nextScreen(screenId) {
+            const current = document.querySelector('.screen.active');
+            if(current) current.classList.remove('active');
+            const next = document.getElementById(screenId);
+            next.classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function celebrate() {
+            const btn = document.getElementById('yes-btn');
+            btn.textContent = "¡SABÍA QUE DIRÍAS QUE SÍ TONTA   ! 💖";
+            
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#ff4d6d', '#ff8fa3', '#ffffff'] });
+
+            var duration = 3000;
+            var end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff4d6d', '#ff8fa3'] });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff4d6d', '#ff8fa3'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+
+            setTimeout(() => { nextScreen('success-screen'); }, 3500);
+        }
+
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `@keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } 100% { transform: translateX(0); } }`;
+        document.head.appendChild(styleSheet);
+    </script>
+</body>
+</html>
